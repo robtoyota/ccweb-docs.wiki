@@ -13,3 +13,17 @@ You can use the `args` parameter to pass a dict of data to pass to the API with 
 If the API call requires login credentials, set the `send_login` parameter to True, and the API call will automatically send the `login_id` and `login_token` stored in the session, from when the user logged into the website.
 
 # Handling the response
+The function that executes the API call (eg get()) will return an instance of `API` populated with the response. The JSON dict response from the API is stored in the `data` property, but if the API encounters an exception, it will also return an `error` property with the exception name, and a `message` string with the description.
+
+### Populating an entity with the response
+Entity classes inherit a method named `build_from_api_response()`, where you can pass the response `data` property in order to get a populated instance of an entity.
+
+```python
+response = API.get('Item', args={'id': 1})
+item = Item.build_from_api_respoonse(response.data)
+
+print(item.name)
+```
+
+### Handling errors
+TBD. Use the response's http_status, or error/message properties. Also check for an error key in the response data.
